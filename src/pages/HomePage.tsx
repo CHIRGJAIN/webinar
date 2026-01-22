@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { 
   ArrowRight, 
@@ -9,6 +9,7 @@ import {
   Sparkles,
   Building,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Zap
 } from 'lucide-react';
@@ -25,7 +26,7 @@ import {
   getTrendingTags,
   getLiveEvents
 } from '@/lib/mockApi';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const trustLogos = [
   'Google', 'Microsoft', 'Apple', 'Amazon', 'Meta', 'Netflix'
@@ -55,6 +56,36 @@ const experienceHighlights = [
   'Verified hosts and community-first guidelines',
 ];
 
+const heroSlides = [
+  {
+    id: 'slide-1',
+    eyebrow: 'Live keynote',
+    title: 'Future of AI Summit',
+    subtitle: 'Researchers discuss the next wave of AI systems.',
+    stats: ['2,400 attending', 'Starts in 2 hours', 'Free'],
+    image:
+      'https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&h=600&fit=crop',
+  },
+  {
+    id: 'slide-2',
+    eyebrow: 'Workshop',
+    title: 'Design Systems Sprint',
+    subtitle: 'Build a scalable design system in 90 minutes.',
+    stats: ['Hands-on labs', 'Includes templates', 'Intermediate'],
+    image:
+      'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&h=600&fit=crop',
+  },
+  {
+    id: 'slide-3',
+    eyebrow: 'Panel',
+    title: 'Leadership Roundtable',
+    subtitle: 'Scale your team culture with real playbooks.',
+    stats: ['Live Q&A', 'Replay included', 'New'],
+    image:
+      'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=900&h=600&fit=crop',
+  },
+];
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 }
@@ -68,8 +99,28 @@ const stagger = {
   }
 };
 
+const slideVariants = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? 50 : -50,
+    scale: 0.98,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+  },
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? -50 : 50,
+    scale: 0.98,
+  }),
+};
+
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
   const navigate = useNavigate();
   
   const { data: upcomingEvents, isLoading: loadingUpcoming } = useQuery({
@@ -103,6 +154,25 @@ export default function HomePage() {
       navigate(`/explore?search=${encodeURIComponent(searchQuery)}`);
     }
   };
+
+  useEffect(() => {
+    const slideTimer = window.setInterval(() => {
+      setSlideDirection(1);
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 6500);
+
+    return () => window.clearInterval(slideTimer);
+  }, []);
+
+  const handlePrevSlide = () => {
+    setSlideDirection(-1);
+    setActiveSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length);
+  };
+
+  const handleNextSlide = () => {
+    setSlideDirection(1);
+    setActiveSlide((current) => (current + 1) % heroSlides.length);
+  };
   
   return (
     <div className="min-h-screen">
@@ -113,84 +183,188 @@ export default function HomePage() {
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
         
         <div className="container relative py-20 md:py-32">
-          <motion.div 
-            className="max-w-3xl mx-auto text-center"
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-          >
-            {/* Live Now Badge */}
-            {liveEvents && liveEvents.length > 0 && (
-              <motion.div variants={fadeInUp} className="mb-6">
-                <Link to={`/events/${liveEvents[0].slug}`}>
-                  <Badge variant="outline" className="px-4 py-2 gap-2 hover:bg-muted transition-colors">
-                    <span className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
-                    <span className="text-sm">{liveEvents.length} event{liveEvents.length > 1 ? 's' : ''} live now</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </Badge>
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+            <motion.div 
+              className="max-w-3xl text-center lg:text-left"
+              initial="hidden"
+              animate="visible"
+              variants={stagger}
+            >
+              {/* Live Now Badge */}
+              {liveEvents && liveEvents.length > 0 && (
+                <motion.div variants={fadeInUp} className="mb-6">
+                  <Link to={`/events/${liveEvents[0].slug}`}>
+                    <Badge variant="outline" className="px-4 py-2 gap-2 hover:bg-muted transition-colors">
+                      <span className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
+                      <span className="text-sm">{liveEvents.length} event{liveEvents.length > 1 ? 's' : ''} live now</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </Badge>
+                  </Link>
+                </motion.div>
+              )}
+              
+              <motion.h1 
+                variants={fadeInUp}
+                className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
+              >
+                Learn live. Share knowledge.{' '}
+                <span className="text-gradient-primary">Build community.</span>
+              </motion.h1>
+              
+              <motion.p 
+                variants={fadeInUp}
+                className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto lg:mx-0"
+              >
+                Webinars, conferences, workshops, and recordings - hosted by experts worldwide. 
+                Join thousands learning together.
+              </motion.p>
+              
+              {/* Search Bar */}
+              <motion.form 
+                variants={fadeInUp}
+                onSubmit={handleSearch}
+                className="max-w-xl mx-auto lg:mx-0 mb-8"
+              >
+                <div className="relative">
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                  <Input
+                    type="search"
+                    placeholder="Search webinars, topics, or speakers..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-12 pr-32 h-14 text-lg rounded-full border-2 border-muted focus:border-primary"
+                  />
+                  <Button 
+                    type="submit"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-gradient-primary hover:opacity-90"
+                  >
+                    Search
+                  </Button>
+                </div>
+              </motion.form>
+              
+              {/* CTA Buttons */}
+              <motion.div 
+                variants={fadeInUp}
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
+              >
+                <Link to="/explore">
+                  <Button size="lg" className="gap-2 bg-gradient-primary hover:opacity-90">
+                    <Play className="w-4 h-4" />
+                    Explore Events
+                  </Button>
+                </Link>
+                <Link to="/host/events/new">
+                  <Button size="lg" variant="outline" className="gap-2">
+                    <Calendar className="w-4 h-4" />
+                    Host an Event
+                  </Button>
                 </Link>
               </motion.div>
-            )}
-            
-            <motion.h1 
-              variants={fadeInUp}
-              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
-            >
-              Learn live. Share knowledge.{' '}
-              <span className="text-gradient-primary">Build community.</span>
-            </motion.h1>
-            
-            <motion.p 
-              variants={fadeInUp}
-              className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
-            >
-              Webinars, conferences, workshops, and recordings - hosted by experts worldwide. 
-              Join thousands learning together.
-            </motion.p>
-            
-            {/* Search Bar */}
-            <motion.form 
-              variants={fadeInUp}
-              onSubmit={handleSearch}
-              className="max-w-xl mx-auto mb-8"
-            >
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search webinars, topics, or speakers..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-12 pr-32 h-14 text-lg rounded-full border-2 border-muted focus:border-primary"
-                />
-                <Button 
-                  type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-gradient-primary hover:opacity-90"
-                >
-                  Search
-                </Button>
-              </div>
-            </motion.form>
-            
-            {/* CTA Buttons */}
-            <motion.div 
-              variants={fadeInUp}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <Link to="/explore">
-                <Button size="lg" className="gap-2 bg-gradient-primary hover:opacity-90">
-                  <Play className="w-4 h-4" />
-                  Explore Events
-                </Button>
-              </Link>
-              <Link to="/host/events/new">
-                <Button size="lg" variant="outline" className="gap-2">
-                  <Calendar className="w-4 h-4" />
-                  Host an Event
-                </Button>
-              </Link>
             </motion.div>
-          </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="relative"
+            >
+              <div className="card-elevated overflow-hidden bg-card/80 backdrop-blur-md">
+                <AnimatePresence mode="wait" custom={slideDirection}>
+                  <motion.div
+                    key={heroSlides[activeSlide].id}
+                    custom={slideDirection}
+                    variants={slideVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <img
+                        src={heroSlides[activeSlide].image}
+                        alt={heroSlides[activeSlide].title}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                      <div className="absolute bottom-4 left-4 right-4">
+                        <Badge className="bg-white/10 text-white border-white/20 mb-2">
+                          {heroSlides[activeSlide].eyebrow}
+                        </Badge>
+                        <p className="text-xl font-semibold text-white">
+                          {heroSlides[activeSlide].title}
+                        </p>
+                        <p className="text-sm text-white/80">
+                          {heroSlides[activeSlide].subtitle}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="p-4">
+                      <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+                        {heroSlides[activeSlide].stats.map((stat) => (
+                          <span key={stat} className="px-2 py-1 rounded-full bg-muted">
+                            {stat}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="mt-4 space-y-3">
+                <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                  <motion.div
+                    key={heroSlides[activeSlide].id}
+                    className="h-full bg-gradient-primary"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 6.5, ease: 'linear' }}
+                    style={{ originX: 0 }}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {heroSlides.map((slide, index) => (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => {
+                          setSlideDirection(index > activeSlide ? 1 : -1);
+                          setActiveSlide(index);
+                        }}
+                        className="h-2.5 w-2.5 rounded-full transition-colors"
+                        aria-label={`Go to ${slide.title}`}
+                        style={{
+                          backgroundColor:
+                            index === activeSlide ? 'hsl(var(--primary))' : 'hsl(var(--border))',
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-9 w-9"
+                      onClick={handlePrevSlide}
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-9 w-9"
+                      onClick={handleNextSlide}
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
       
