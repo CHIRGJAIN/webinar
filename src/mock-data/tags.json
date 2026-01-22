@@ -1,0 +1,22 @@
+[
+  { "id": "tag-1", "name": "AI", "slug": "ai", "count": 156 },
+  { "id": "tag-2", "name": "Machine Learning", "slug": "machine-learning", "count": 89 },
+  { "id": "tag-3", "name": "Web Development", "slug": "web-development", "count": 234 },
+  { "id": "tag-4", "name": "React", "slug": "react", "count": 112 },
+  { "id": "tag-5", "name": "Python", "slug": "python", "count": 178 },
+  { "id": "tag-6", "name": "Cloud", "slug": "cloud", "count": 67 },
+  { "id": "tag-7", "name": "Design Systems", "slug": "design-systems", "count": 45 },
+  { "id": "tag-8", "name": "UI/UX", "slug": "ui-ux", "count": 98 },
+  { "id": "tag-9", "name": "Startups", "slug": "startups", "count": 134 },
+  { "id": "tag-10", "name": "Marketing", "slug": "marketing", "count": 76 },
+  { "id": "tag-11", "name": "Leadership", "slug": "leadership", "count": 89 },
+  { "id": "tag-12", "name": "Productivity", "slug": "productivity", "count": 123 },
+  { "id": "tag-13", "name": "Mindfulness", "slug": "mindfulness", "count": 67 },
+  { "id": "tag-14", "name": "Data Science", "slug": "data-science", "count": 145 },
+  { "id": "tag-15", "name": "JavaScript", "slug": "javascript", "count": 198 },
+  { "id": "tag-16", "name": "TypeScript", "slug": "typescript", "count": 87 },
+  { "id": "tag-17", "name": "DevOps", "slug": "devops", "count": 56 },
+  { "id": "tag-18", "name": "Blockchain", "slug": "blockchain", "count": 34 },
+  { "id": "tag-19", "name": "Entrepreneurship", "slug": "entrepreneurship", "count": 112 },
+  { "id": "tag-20", "name": "Remote Work", "slug": "remote-work", "count": 78 }
+]

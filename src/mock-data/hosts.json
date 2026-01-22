@@ -1,0 +1,129 @@
+[
+  {
+    "id": "host-1",
+    "username": "sarah-chen",
+    "name": "Sarah Chen",
+    "title": "AI Research Lead",
+    "company": "TechVision Labs",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
+    "bio": "Leading AI researcher with 10+ years of experience in machine learning and neural networks. Speaker at major tech conferences worldwide.",
+    "verified": true,
+    "rating": 4.9,
+    "reviewCount": 342,
+    "followerCount": 15420,
+    "eventCount": 48,
+    "totalAttendees": 25600,
+    "socials": {
+      "twitter": "sarahchen_ai",
+      "linkedin": "sarahchenai",
+      "website": "https://sarahchen.dev"
+    },
+    "badges": ["Top Host", "Expert Speaker"],
+    "joinedAt": "2022-03-15"
+  },
+  {
+    "id": "host-2",
+    "username": "marcus-johnson",
+    "name": "Marcus Johnson",
+    "title": "Startup Advisor",
+    "company": "Founder's Circle",
+    "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
+    "bio": "Serial entrepreneur and advisor to 50+ startups. Helping founders navigate the journey from idea to IPO.",
+    "verified": true,
+    "rating": 4.8,
+    "reviewCount": 256,
+    "followerCount": 12300,
+    "eventCount": 35,
+    "totalAttendees": 18900,
+    "socials": {
+      "twitter": "marcusjvc",
+      "linkedin": "marcusjohnsonvc"
+    },
+    "badges": ["Verified Expert"],
+    "joinedAt": "2021-09-20"
+  },
+  {
+    "id": "host-3",
+    "username": "elena-rodriguez",
+    "name": "Elena Rodriguez",
+    "title": "UX Design Director",
+    "company": "DesignHub",
+    "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop",
+    "bio": "Award-winning designer passionate about creating beautiful, user-centered experiences. Previously at Google and Airbnb.",
+    "verified": true,
+    "rating": 4.9,
+    "reviewCount": 189,
+    "followerCount": 9800,
+    "eventCount": 28,
+    "totalAttendees": 12400,
+    "socials": {
+      "twitter": "elena_designs",
+      "dribbble": "elenarodriguez"
+    },
+    "badges": ["Top Host", "Design Expert"],
+    "joinedAt": "2022-01-10"
+  },
+  {
+    "id": "host-4",
+    "username": "david-kim",
+    "name": "David Kim",
+    "title": "Cloud Architect",
+    "company": "CloudScale Inc",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+    "bio": "AWS & Azure certified architect helping companies scale their infrastructure. 15+ years in cloud computing.",
+    "verified": true,
+    "rating": 4.7,
+    "reviewCount": 145,
+    "followerCount": 7600,
+    "eventCount": 22,
+    "totalAttendees": 9800,
+    "socials": {
+      "twitter": "davidkim_cloud",
+      "linkedin": "davidkimcloud"
+    },
+    "badges": ["Cloud Expert"],
+    "joinedAt": "2022-06-05"
+  },
+  {
+    "id": "host-5",
+    "username": "priya-sharma",
+    "name": "Priya Sharma",
+    "title": "Mindfulness Coach",
+    "company": "Zen Mind Institute",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
+    "bio": "Certified mindfulness instructor helping professionals find balance. Featured in Forbes and TEDx speaker.",
+    "verified": true,
+    "rating": 4.9,
+    "reviewCount": 312,
+    "followerCount": 18500,
+    "eventCount": 65,
+    "totalAttendees": 35000,
+    "socials": {
+      "instagram": "priyazenmind",
+      "website": "https://zenmind.co"
+    },
+    "badges": ["Top Host", "Wellness Expert"],
+    "joinedAt": "2021-05-12"
+  },
+  {
+    "id": "host-6",
+    "username": "james-wilson",
+    "name": "James Wilson",
+    "title": "Data Science Lead",
+    "company": "DataDriven Co",
+    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
+    "bio": "Data scientist and educator with a passion for making complex topics accessible. Author of 'Python for Data Science'.",
+    "verified": true,
+    "rating": 4.8,
+    "reviewCount": 278,
+    "followerCount": 14200,
+    "eventCount": 42,
+    "totalAttendees": 22800,
+    "socials": {
+      "twitter": "jameswilson_ds",
+      "github": "jwilsondata"
+    },
+    "badges": ["Expert Speaker"],
+    "joinedAt": "2021-11-08"
+  }
+]

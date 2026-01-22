@@ -1,0 +1,419 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useQuery } from '@tanstack/react-query';
+import { 
+  ArrowRight, 
+  Search, 
+  Calendar,
+  Play,
+  Sparkles,
+  Building,
+  CheckCircle2,
+  ChevronRight,
+  Zap
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { EventCard } from '@/components/EventCard';
+import { HostCard } from '@/components/HostCard';
+import { EventCardSkeletonGrid } from '@/components/Skeletons';
+import { 
+  getUpcomingEvents, 
+  getFeaturedEvents, 
+  getTopHosts, 
+  getTrendingTags,
+  getLiveEvents
+} from '@/lib/mockApi';
+import { useState } from 'react';
+
+const trustLogos = [
+  'Google', 'Microsoft', 'Apple', 'Amazon', 'Meta', 'Netflix'
+];
+
+const howItWorks = [
+  {
+    title: 'Discover your topic',
+    description: 'Filter by category, level, or format to find the right session.',
+    icon: Search,
+  },
+  {
+    title: 'Reserve your seat',
+    description: 'Register in seconds, sync your calendar, and get reminders.',
+    icon: Calendar,
+  },
+  {
+    title: 'Join live or replay',
+    description: 'Attend live Q&A or watch the recording when it suits you.',
+    icon: Play,
+  },
+];
+
+const experienceHighlights = [
+  'Live chat and moderated Q&A for every session',
+  'Session replays, slides, and curated takeaways',
+  'Verified hosts and community-first guidelines',
+];
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 }
+};
+
+const stagger = {
+  visible: {
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+};
+
+export default function HomePage() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
+  
+  const { data: upcomingEvents, isLoading: loadingUpcoming } = useQuery({
+    queryKey: ['upcomingEvents'],
+    queryFn: () => getUpcomingEvents(8)
+  });
+  
+  const { data: featuredEvents, isLoading: loadingFeatured } = useQuery({
+    queryKey: ['featuredEvents'],
+    queryFn: () => getFeaturedEvents(4)
+  });
+  
+  const { data: topHosts } = useQuery({
+    queryKey: ['topHosts'],
+    queryFn: () => getTopHosts(6)
+  });
+  
+  const { data: trendingTags } = useQuery({
+    queryKey: ['trendingTags'],
+    queryFn: () => getTrendingTags(12)
+  });
+  
+  const { data: liveEvents } = useQuery({
+    queryKey: ['liveEvents'],
+    queryFn: getLiveEvents
+  });
+  
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/explore?search=${encodeURIComponent(searchQuery)}`);
+    }
+  };
+  
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5">
+        <div className="absolute inset-0 bg-hero-pattern opacity-50" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
+        
+        <div className="container relative py-20 md:py-32">
+          <motion.div 
+            className="max-w-3xl mx-auto text-center"
+            initial="hidden"
+            animate="visible"
+            variants={stagger}
+          >
+            {/* Live Now Badge */}
+            {liveEvents && liveEvents.length > 0 && (
+              <motion.div variants={fadeInUp} className="mb-6">
+                <Link to={`/events/${liveEvents[0].slug}`}>
+                  <Badge variant="outline" className="px-4 py-2 gap-2 hover:bg-muted transition-colors">
+                    <span className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
+                    <span className="text-sm">{liveEvents.length} event{liveEvents.length > 1 ? 's' : ''} live now</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </Badge>
+                </Link>
+              </motion.div>
+            )}
+            
+            <motion.h1 
+              variants={fadeInUp}
+              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
+            >
+              Learn live. Share knowledge.{' '}
+              <span className="text-gradient-primary">Build community.</span>
+            </motion.h1>
+            
+            <motion.p 
+              variants={fadeInUp}
+              className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
+            >
+              Webinars, conferences, workshops, and recordings - hosted by experts worldwide. 
+              Join thousands learning together.
+            </motion.p>
+            
+            {/* Search Bar */}
+            <motion.form 
+              variants={fadeInUp}
+              onSubmit={handleSearch}
+              className="max-w-xl mx-auto mb-8"
+            >
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                <Input
+                  type="search"
+                  placeholder="Search webinars, topics, or speakers..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-12 pr-32 h-14 text-lg rounded-full border-2 border-muted focus:border-primary"
+                />
+                <Button 
+                  type="submit"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-gradient-primary hover:opacity-90"
+                >
+                  Search
+                </Button>
+              </div>
+            </motion.form>
+            
+            {/* CTA Buttons */}
+            <motion.div 
+              variants={fadeInUp}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
+              <Link to="/explore">
+                <Button size="lg" className="gap-2 bg-gradient-primary hover:opacity-90">
+                  <Play className="w-4 h-4" />
+                  Explore Events
+                </Button>
+              </Link>
+              <Link to="/host/events/new">
+                <Button size="lg" variant="outline" className="gap-2">
+                  <Calendar className="w-4 h-4" />
+                  Host an Event
+                </Button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+      
+      {/* Trending Topics */}
+      {trendingTags && trendingTags.length > 0 && (
+        <section className="py-12 border-b bg-muted/30">
+          <div className="container">
+            <div className="flex items-center gap-4 overflow-x-auto no-scrollbar pb-2">
+              <span className="text-sm font-medium text-muted-foreground shrink-0">
+                Trending:
+              </span>
+              {trendingTags.map((tag) => (
+                <Link key={tag.id} to={`/explore?tag=${tag.slug}`}>
+                  <Badge 
+                    variant="secondary" 
+                    className="shrink-0 hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                  >
+                    {tag.name}
+                  </Badge>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* How It Works */}
+      <section className="py-16 md:py-20">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <Badge variant="outline" className="mb-4">How it works</Badge>
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+              A simple flow for busy learners
+            </h2>
+            <p className="text-muted-foreground">
+              Find your next session, lock in your seat, and learn live with real-time support.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {howItWorks.map((step) => (
+              <div key={step.title} className="card-elevated p-6">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                  <step.icon className="w-6 h-6" />
+                </div>
+                <h3 className="font-semibold mb-2">{step.title}</h3>
+                <p className="text-sm text-muted-foreground">{step.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {experienceHighlights.map((item) => (
+              <div key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
+                <CheckCircle2 className="w-4 h-4 text-success mt-0.5" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      {/* Happening This Week */}
+      <section className="py-16 md:py-20">
+        <div className="container">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h2 className="font-display text-2xl md:text-3xl font-bold">
+                Happening This Week
+              </h2>
+              <p className="text-muted-foreground mt-1">
+                Don't miss these upcoming events
+              </p>
+            </div>
+            <Link to="/explore?dateRange=this-week">
+              <Button variant="ghost" className="gap-2">
+                View all
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+          
+          {loadingUpcoming ? (
+            <EventCardSkeletonGrid count={4} />
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {upcomingEvents?.slice(0, 8).map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+      
+      {/* Featured Conferences */}
+      {featuredEvents && featuredEvents.length > 0 && (
+        <section className="py-16 md:py-20 bg-muted/30">
+          <div className="container">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <Sparkles className="w-5 h-5 text-accent" />
+                  <span className="text-sm font-medium text-accent">Featured</span>
+                </div>
+                <h2 className="font-display text-2xl md:text-3xl font-bold">
+                  Featured Conferences
+                </h2>
+              </div>
+              <Link to="/explore?format=conference">
+                <Button variant="ghost" className="gap-2">
+                  View all
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </div>
+            
+            {loadingFeatured ? (
+              <EventCardSkeletonGrid count={4} />
+            ) : (
+              <div className="grid gap-6 md:grid-cols-2">
+                {featuredEvents.slice(0, 4).map((event) => (
+                  <EventCard key={event.id} event={event} variant="featured" />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+      
+      {/* Top Hosts */}
+      {topHosts && topHosts.length > 0 && (
+        <section className="py-16 md:py-20">
+          <div className="container">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="font-display text-2xl md:text-3xl font-bold">
+                  Top Hosts
+                </h2>
+                <p className="text-muted-foreground mt-1">
+                  Learn from industry experts
+                </p>
+              </div>
+              <Link to="/explore">
+                <Button variant="ghost" className="gap-2">
+                  View all
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </div>
+            
+            <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+              {topHosts.map((host) => (
+                <HostCard key={host.id} host={host} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      
+      {/* For Organizations Banner */}
+      <section className="py-16 md:py-20 bg-gradient-to-br from-primary/10 via-background to-accent/10">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <div className="card-elevated p-8 md:p-12">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <Building className="w-5 h-5 text-primary" />
+                    <span className="text-sm font-medium text-primary">For Organizations</span>
+                  </div>
+                  <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">
+                    Host unlimited events for your team
+                  </h2>
+                  <ul className="space-y-3 mb-6">
+                    {[
+                      'Unlimited webinars and workshops',
+                      'Custom branding and domains',
+                      'Advanced analytics and reporting',
+                      'Priority support'
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-2 text-muted-foreground">
+                        <CheckCircle2 className="w-5 h-5 text-success shrink-0" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link to="/for-organizations">
+                    <Button className="gap-2 bg-gradient-primary hover:opacity-90">
+                      Learn More
+                      <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </Link>
+                </div>
+                
+                <div className="relative">
+                  <div className="aspect-square rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                    <div className="text-center">
+                      <Zap className="w-16 h-16 text-primary mx-auto mb-4" />
+                      <p className="text-2xl font-bold">Enterprise Ready</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      {/* Trust Logos */}
+      <section className="py-12 border-y bg-muted/20">
+        <div className="container">
+          <p className="text-center text-sm text-muted-foreground mb-6">
+            Trusted by teams at leading companies
+          </p>
+          <div className="flex items-center justify-center gap-8 md:gap-16 flex-wrap opacity-50">
+            {trustLogos.map((logo) => (
+              <span key={logo} className="text-lg font-semibold text-muted-foreground">
+                {logo}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

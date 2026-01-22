@@ -1,0 +1,68 @@
+[
+  {
+    "id": "rev-1",
+    "eventId": "evt-2",
+    "userId": "user-1",
+    "userName": "Alex Thompson",
+    "userAvatar": "https://images.unsplash.com/photo-1599566150163-29194dcabd36?w=100&h=100&fit=crop",
+    "rating": 5,
+    "comment": "Incredible workshop! Marcus really knows his stuff. The pitch deck templates alone were worth the price.",
+    "createdAt": "2025-01-12T10:00:00Z",
+    "helpful": 24
+  },
+  {
+    "id": "rev-2",
+    "eventId": "evt-2",
+    "userId": "user-2",
+    "userName": "Jennifer Lee",
+    "userAvatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop",
+    "rating": 5,
+    "comment": "Game-changing insights for any founder. The VIP tier with the 1-on-1 call was absolutely worth it.",
+    "createdAt": "2025-01-11T15:30:00Z",
+    "helpful": 18
+  },
+  {
+    "id": "rev-3",
+    "eventId": "evt-5",
+    "userId": "user-3",
+    "userName": "Michael Chen",
+    "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+    "rating": 5,
+    "comment": "Priya has a gift for making mindfulness accessible. I use the breathing techniques every day now.",
+    "createdAt": "2025-01-10T09:00:00Z",
+    "helpful": 32
+  },
+  {
+    "id": "rev-4",
+    "eventId": "evt-6",
+    "userId": "user-4",
+    "userName": "Sarah Martinez",
+    "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
+    "rating": 4,
+    "comment": "Great bootcamp for beginners. Covered a lot of ground. Would have liked more time for the project portion.",
+    "createdAt": "2025-01-09T14:20:00Z",
+    "helpful": 15
+  },
+  {
+    "id": "rev-5",
+    "eventId": "evt-8",
+    "userId": "user-5",
+    "userName": "David Park",
+    "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop",
+    "rating": 5,
+    "comment": "Finally understood compound components! James explains complex topics so clearly.",
+    "createdAt": "2025-01-21T10:00:00Z",
+    "helpful": 28
+  },
+  {
+    "id": "rev-6",
+    "eventId": "evt-3",
+    "userId": "user-6",
+    "userName": "Emma Wilson",
+    "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+    "rating": 5,
+    "comment": "The Figma templates are incredibly well-organized. Elena's approach to design systems is exactly what our team needed.",
+    "createdAt": "2025-01-08T16:45:00Z",
+    "helpful": 21
+  }
+]

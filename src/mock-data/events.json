@@ -1,0 +1,407 @@
+[
+  {
+    "id": "evt-1",
+    "slug": "future-of-ai-2025",
+    "title": "The Future of AI: 2025 and Beyond",
+    "subtitle": "Exploring the next frontier of artificial intelligence",
+    "description": "Join us for an in-depth exploration of where AI is heading. We'll cover the latest breakthroughs in large language models, computer vision, and autonomous systems. This session includes live demos and Q&A with leading researchers.",
+    "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=450&fit=crop",
+    "format": "webinar",
+    "categoryId": "cat-1",
+    "tags": ["AI", "Machine Learning", "Technology", "Innovation"],
+    "hostId": "host-1",
+    "startDate": "2025-02-15T14:00:00Z",
+    "endDate": "2025-02-15T16:00:00Z",
+    "timezone": "America/New_York",
+    "duration": 120,
+    "status": "upcoming",
+    "isFeatured": true,
+    "language": "English",
+    "level": "intermediate",
+    "capacity": 500,
+    "registeredCount": 342,
+    "rating": 4.9,
+    "reviewCount": 0,
+    "pricing": {
+      "type": "free"
+    },
+    "platform": {
+      "type": "zoom",
+      "link": "https://zoom.us/j/example"
+    },
+    "agenda": [
+      { "time": "14:00", "title": "Welcome & Introduction", "duration": 10 },
+      { "time": "14:10", "title": "State of AI in 2025", "duration": 30 },
+      { "time": "14:40", "title": "Live Demo: GPT-5 Capabilities", "duration": 25 },
+      { "time": "15:05", "title": "Break", "duration": 10 },
+      { "time": "15:15", "title": "Panel Discussion", "duration": 30 },
+      { "time": "15:45", "title": "Q&A Session", "duration": 15 }
+    ],
+    "speakers": [
+      {
+        "name": "Sarah Chen",
+        "title": "AI Research Lead",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
+        "bio": "Leading AI researcher with expertise in neural networks"
+      }
+    ],
+    "faqs": [
+      { "question": "Will there be a recording?", "answer": "Yes, all registered attendees will receive access to the recording." },
+      { "question": "Is this beginner-friendly?", "answer": "This session is best suited for those with basic AI knowledge." }
+    ],
+    "createdAt": "2025-01-10T10:00:00Z"
+  },
+  {
+    "id": "evt-2",
+    "slug": "startup-funding-masterclass",
+    "title": "Startup Funding Masterclass",
+    "subtitle": "From seed to Series A: A complete guide",
+    "description": "Learn the ins and outs of raising capital for your startup. This comprehensive workshop covers everything from crafting the perfect pitch deck to negotiating term sheets with investors.",
+    "thumbnail": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&h=450&fit=crop",
+    "format": "workshop",
+    "categoryId": "cat-2",
+    "tags": ["Startups", "Funding", "Entrepreneurship", "Investment"],
+    "hostId": "host-2",
+    "startDate": "2025-02-10T10:00:00Z",
+    "endDate": "2025-02-10T14:00:00Z",
+    "timezone": "America/Los_Angeles",
+    "duration": 240,
+    "status": "upcoming",
+    "isFeatured": true,
+    "language": "English",
+    "level": "beginner",
+    "capacity": 100,
+    "registeredCount": 87,
+    "rating": 4.8,
+    "reviewCount": 45,
+    "pricing": {
+      "type": "paid",
+      "tiers": [
+        { "id": "tier-1", "name": "Standard", "price": 49, "currency": "USD", "benefits": ["Live session access", "Recording"] },
+        { "id": "tier-2", "name": "VIP", "price": 149, "currency": "USD", "benefits": ["Live session access", "Recording", "1-on-1 follow-up call", "Pitch deck review"] }
+      ]
+    },
+    "platform": {
+      "type": "zoom",
+      "link": "https://zoom.us/j/example"
+    },
+    "agenda": [
+      { "time": "10:00", "title": "Understanding the Funding Landscape", "duration": 45 },
+      { "time": "10:45", "title": "Crafting Your Pitch Deck", "duration": 60 },
+      { "time": "11:45", "title": "Break", "duration": 15 },
+      { "time": "12:00", "title": "Navigating Due Diligence", "duration": 45 },
+      { "time": "12:45", "title": "Term Sheet Negotiation", "duration": 45 },
+      { "time": "13:30", "title": "Q&A with Investors", "duration": 30 }
+    ],
+    "speakers": [
+      {
+        "name": "Marcus Johnson",
+        "title": "Startup Advisor",
+        "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
+        "bio": "Serial entrepreneur and advisor to 50+ startups"
+      }
+    ],
+    "faqs": [
+      { "question": "What stage should my startup be at?", "answer": "This workshop is ideal for pre-seed to seed stage startups." },
+      { "question": "Can I get feedback on my pitch deck?", "answer": "VIP ticket holders receive a personal pitch deck review." }
+    ],
+    "createdAt": "2025-01-05T10:00:00Z"
+  },
+  {
+    "id": "evt-3",
+    "slug": "design-systems-deep-dive",
+    "title": "Design Systems Deep Dive",
+    "subtitle": "Building scalable design languages",
+    "description": "A hands-on workshop on creating and maintaining design systems that scale. Learn from real-world examples at top tech companies.",
+    "thumbnail": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=450&fit=crop",
+    "format": "workshop",
+    "categoryId": "cat-3",
+    "tags": ["Design Systems", "UI/UX", "Figma", "Components"],
+    "hostId": "host-3",
+    "startDate": "2025-02-20T15:00:00Z",
+    "endDate": "2025-02-20T18:00:00Z",
+    "timezone": "Europe/London",
+    "duration": 180,
+    "status": "upcoming",
+    "isFeatured": true,
+    "language": "English",
+    "level": "advanced",
+    "capacity": 75,
+    "registeredCount": 62,
+    "rating": 4.9,
+    "reviewCount": 28,
+    "pricing": {
+      "type": "paid",
+      "tiers": [
+        { "id": "tier-1", "name": "Standard", "price": 79, "currency": "USD", "benefits": ["Live workshop access", "Figma templates", "Recording"] }
+      ]
+    },
+    "platform": {
+      "type": "zoom",
+      "link": "https://zoom.us/j/example"
+    },
+    "agenda": [
+      { "time": "15:00", "title": "What Makes a Great Design System", "duration": 30 },
+      { "time": "15:30", "title": "Component Architecture", "duration": 45 },
+      { "time": "16:15", "title": "Hands-on: Building Core Components", "duration": 45 },
+      { "time": "17:00", "title": "Break", "duration": 10 },
+      { "time": "17:10", "title": "Documentation & Adoption", "duration": 30 },
+      { "time": "17:40", "title": "Q&A", "duration": 20 }
+    ],
+    "speakers": [
+      {
+        "name": "Elena Rodriguez",
+        "title": "UX Design Director",
+        "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop",
+        "bio": "Award-winning designer, previously at Google and Airbnb"
+      }
+    ],
+    "faqs": [],
+    "createdAt": "2025-01-08T10:00:00Z"
+  },
+  {
+    "id": "evt-4",
+    "slug": "cloud-architecture-patterns",
+    "title": "Modern Cloud Architecture Patterns",
+    "subtitle": "Designing for scale and resilience",
+    "description": "Explore proven architecture patterns for building cloud-native applications. Includes hands-on labs with AWS and Azure.",
+    "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=450&fit=crop",
+    "format": "webinar",
+    "categoryId": "cat-1",
+    "tags": ["Cloud", "AWS", "Azure", "Architecture"],
+    "hostId": "host-4",
+    "startDate": "2025-01-25T16:00:00Z",
+    "endDate": "2025-01-25T18:00:00Z",
+    "timezone": "America/New_York",
+    "duration": 120,
+    "status": "live",
+    "isFeatured": false,
+    "language": "English",
+    "level": "intermediate",
+    "capacity": 300,
+    "registeredCount": 245,
+    "rating": 4.7,
+    "reviewCount": 0,
+    "pricing": {
+      "type": "free"
+    },
+    "platform": {
+      "type": "zoom",
+      "link": "https://zoom.us/j/example"
+    },
+    "agenda": [],
+    "speakers": [
+      {
+        "name": "David Kim",
+        "title": "Cloud Architect",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+        "bio": "AWS & Azure certified architect with 15+ years experience"
+      }
+    ],
+    "faqs": [],
+    "createdAt": "2025-01-01T10:00:00Z"
+  },
+  {
+    "id": "evt-5",
+    "slug": "mindfulness-for-professionals",
+    "title": "Mindfulness for Busy Professionals",
+    "subtitle": "Finding calm in the chaos",
+    "description": "Learn practical mindfulness techniques you can use during your workday. This session includes guided meditation and stress-reduction exercises.",
+    "thumbnail": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=450&fit=crop",
+    "format": "webinar",
+    "categoryId": "cat-4",
+    "tags": ["Mindfulness", "Wellness", "Stress Management", "Work-Life Balance"],
+    "hostId": "host-5",
+    "startDate": "2025-02-05T12:00:00Z",
+    "endDate": "2025-02-05T13:00:00Z",
+    "timezone": "America/Chicago",
+    "duration": 60,
+    "status": "upcoming",
+    "isFeatured": false,
+    "language": "English",
+    "level": "beginner",
+    "capacity": 1000,
+    "registeredCount": 756,
+    "rating": 4.9,
+    "reviewCount": 189,
+    "pricing": {
+      "type": "free"
+    },
+    "platform": {
+      "type": "zoom",
+      "link": "https://zoom.us/j/example"
+    },
+    "agenda": [
+      { "time": "12:00", "title": "Introduction to Mindfulness", "duration": 15 },
+      { "time": "12:15", "title": "Guided Breathing Exercise", "duration": 10 },
+      { "time": "12:25", "title": "Workplace Techniques", "duration": 20 },
+      { "time": "12:45", "title": "Q&A", "duration": 15 }
+    ],
+    "speakers": [
+      {
+        "name": "Priya Sharma",
+        "title": "Mindfulness Coach",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
+        "bio": "Certified mindfulness instructor, TEDx speaker"
+      }
+    ],
+    "faqs": [],
+    "createdAt": "2025-01-02T10:00:00Z"
+  },
+  {
+    "id": "evt-6",
+    "slug": "python-data-science-bootcamp",
+    "title": "Python for Data Science Bootcamp",
+    "subtitle": "From zero to data analyst in 8 hours",
+    "description": "Intensive bootcamp covering Python fundamentals, pandas, numpy, and data visualization. Perfect for beginners entering the data field.",
+    "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&h=450&fit=crop",
+    "format": "workshop",
+    "categoryId": "cat-1",
+    "tags": ["Python", "Data Science", "Programming", "Analytics"],
+    "hostId": "host-6",
+    "startDate": "2025-02-22T09:00:00Z",
+    "endDate": "2025-02-22T17:00:00Z",
+    "timezone": "America/New_York",
+    "duration": 480,
+    "status": "upcoming",
+    "isFeatured": true,
+    "language": "English",
+    "level": "beginner",
+    "capacity": 50,
+    "registeredCount": 48,
+    "rating": 4.8,
+    "reviewCount": 156,
+    "pricing": {
+      "type": "paid",
+      "tiers": [
+        { "id": "tier-1", "name": "Standard", "price": 99, "currency": "USD", "benefits": ["Full day access", "Course materials", "Recording", "Certificate"] },
+        { "id": "tier-2", "name": "Premium", "price": 199, "currency": "USD", "benefits": ["Full day access", "Course materials", "Recording", "Certificate", "1-week mentorship", "Project review"] }
+      ]
+    },
+    "platform": {
+      "type": "zoom",
+      "link": "https://zoom.us/j/example"
+    },
+    "agenda": [
+      { "time": "09:00", "title": "Python Basics", "duration": 90 },
+      { "time": "10:30", "title": "Break", "duration": 15 },
+      { "time": "10:45", "title": "Working with Pandas", "duration": 90 },
+      { "time": "12:15", "title": "Lunch Break", "duration": 45 },
+      { "time": "13:00", "title": "Data Visualization", "duration": 90 },
+      { "time": "14:30", "title": "Break", "duration": 15 },
+      { "time": "14:45", "title": "Real-world Project", "duration": 120 },
+      { "time": "16:45", "title": "Wrap-up & Next Steps", "duration": 15 }
+    ],
+    "speakers": [
+      {
+        "name": "James Wilson",
+        "title": "Data Science Lead",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
+        "bio": "Author of 'Python for Data Science'"
+      }
+    ],
+    "faqs": [
+      { "question": "Do I need prior programming experience?", "answer": "No, this bootcamp starts from the basics." },
+      { "question": "What software do I need?", "answer": "We'll use Google Colab, so just a web browser!" }
+    ],
+    "createdAt": "2025-01-03T10:00:00Z"
+  },
+  {
+    "id": "evt-7",
+    "slug": "global-tech-conference-2025",
+    "title": "Global Tech Conference 2025",
+    "subtitle": "The premier virtual tech event of the year",
+    "description": "A 3-day virtual conference featuring 50+ speakers, workshops, and networking opportunities. Topics include AI, blockchain, quantum computing, and more.",
+    "thumbnail": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=450&fit=crop",
+    "format": "conference",
+    "categoryId": "cat-1",
+    "tags": ["Tech Conference", "AI", "Blockchain", "Innovation", "Networking"],
+    "hostId": "host-1",
+    "startDate": "2025-03-15T09:00:00Z",
+    "endDate": "2025-03-17T18:00:00Z",
+    "timezone": "UTC",
+    "duration": 1800,
+    "status": "upcoming",
+    "isFeatured": true,
+    "language": "English",
+    "level": "all",
+    "capacity": 5000,
+    "registeredCount": 3245,
+    "rating": 4.9,
+    "reviewCount": 0,
+    "pricing": {
+      "type": "paid",
+      "tiers": [
+        { "id": "tier-1", "name": "General Admission", "price": 199, "currency": "USD", "benefits": ["All keynotes", "Workshop access", "Recording library"] },
+        { "id": "tier-2", "name": "VIP Pass", "price": 499, "currency": "USD", "benefits": ["All keynotes", "Workshop access", "Recording library", "Networking sessions", "Speaker meet & greet", "Exclusive swag"] }
+      ]
+    },
+    "platform": {
+      "type": "custom",
+      "link": "https://globaltechconf.com/virtual"
+    },
+    "agenda": [],
+    "speakers": [
+      {
+        "name": "Sarah Chen",
+        "title": "AI Research Lead",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
+        "bio": "Keynote: The Future of AI"
+      },
+      {
+        "name": "David Kim",
+        "title": "Cloud Architect",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+        "bio": "Workshop: Cloud-Native Architecture"
+      }
+    ],
+    "faqs": [
+      { "question": "Is this fully virtual?", "answer": "Yes, you can attend from anywhere in the world." },
+      { "question": "How long do I have recording access?", "answer": "All ticket holders get 1 year of recording access." }
+    ],
+    "createdAt": "2024-12-01T10:00:00Z"
+  },
+  {
+    "id": "evt-8",
+    "slug": "react-advanced-patterns",
+    "title": "Advanced React Patterns",
+    "subtitle": "Level up your React skills",
+    "description": "Deep dive into advanced React patterns including compound components, render props, custom hooks, and performance optimization.",
+    "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=450&fit=crop",
+    "format": "webinar",
+    "categoryId": "cat-1",
+    "tags": ["React", "JavaScript", "Frontend", "Web Development"],
+    "hostId": "host-6",
+    "startDate": "2025-01-20T18:00:00Z",
+    "endDate": "2025-01-20T20:00:00Z",
+    "timezone": "America/New_York",
+    "duration": 120,
+    "status": "ended",
+    "isFeatured": false,
+    "language": "English",
+    "level": "advanced",
+    "capacity": 200,
+    "registeredCount": 187,
+    "rating": 4.8,
+    "reviewCount": 45,
+    "pricing": {
+      "type": "free"
+    },
+    "platform": {
+      "type": "zoom",
+      "link": "https://zoom.us/j/example"
+    },
+    "recordingUrl": "https://example.com/recordings/react-advanced",
+    "agenda": [],
+    "speakers": [
+      {
+        "name": "James Wilson",
+        "title": "Data Science Lead",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
+        "bio": "Full-stack developer and educator"
+      }
+    ],
+    "faqs": [],
+    "createdAt": "2024-12-15T10:00:00Z"
+  }
+]

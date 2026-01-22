@@ -1,0 +1,19 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="spark-gradient" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1" />
+      <stop offset="1" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#spark-gradient)" />
+  <path
+    d="M32 10L38 26L54 32L38 38L32 54L26 38L10 32L26 26L32 10Z"
+    fill="white"
+    fill-opacity="0.92"
+  />
+  <path
+    d="M18 12L20 18L26 20L20 22L18 28L16 22L10 20L16 18L18 12Z"
+    fill="white"
+    fill-opacity="0.82"
+  />
+</svg>

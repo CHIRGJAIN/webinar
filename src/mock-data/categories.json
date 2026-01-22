@@ -1,0 +1,89 @@
+[
+  {
+    "id": "cat-1",
+    "name": "Technology",
+    "slug": "technology",
+    "icon": "Cpu",
+    "description": "Software development, AI, cloud computing, and more",
+    "eventCount": 234,
+    "color": "#6366f1",
+    "subcategories": [
+      { "id": "sub-1", "name": "Web Development", "slug": "web-development" },
+      { "id": "sub-2", "name": "AI & Machine Learning", "slug": "ai-ml" },
+      { "id": "sub-3", "name": "Cloud Computing", "slug": "cloud" },
+      { "id": "sub-4", "name": "DevOps", "slug": "devops" },
+      { "id": "sub-5", "name": "Mobile Development", "slug": "mobile" }
+    ]
+  },
+  {
+    "id": "cat-2",
+    "name": "Business",
+    "slug": "business",
+    "icon": "Briefcase",
+    "description": "Entrepreneurship, marketing, finance, and leadership",
+    "eventCount": 189,
+    "color": "#f59e0b",
+    "subcategories": [
+      { "id": "sub-6", "name": "Marketing", "slug": "marketing" },
+      { "id": "sub-7", "name": "Sales", "slug": "sales" },
+      { "id": "sub-8", "name": "Finance", "slug": "finance" },
+      { "id": "sub-9", "name": "Entrepreneurship", "slug": "entrepreneurship" }
+    ]
+  },
+  {
+    "id": "cat-3",
+    "name": "Design",
+    "slug": "design",
+    "icon": "Palette",
+    "description": "UI/UX, graphic design, product design, and creativity",
+    "eventCount": 156,
+    "color": "#ec4899",
+    "subcategories": [
+      { "id": "sub-10", "name": "UI/UX Design", "slug": "ui-ux" },
+      { "id": "sub-11", "name": "Graphic Design", "slug": "graphic-design" },
+      { "id": "sub-12", "name": "Product Design", "slug": "product-design" }
+    ]
+  },
+  {
+    "id": "cat-4",
+    "name": "Health & Wellness",
+    "slug": "health-wellness",
+    "icon": "Heart",
+    "description": "Mental health, fitness, nutrition, and well-being",
+    "eventCount": 98,
+    "color": "#10b981",
+    "subcategories": [
+      { "id": "sub-13", "name": "Mental Health", "slug": "mental-health" },
+      { "id": "sub-14", "name": "Fitness", "slug": "fitness" },
+      { "id": "sub-15", "name": "Nutrition", "slug": "nutrition" }
+    ]
+  },
+  {
+    "id": "cat-5",
+    "name": "Personal Development",
+    "slug": "personal-development",
+    "icon": "Target",
+    "description": "Productivity, communication, leadership skills",
+    "eventCount": 145,
+    "color": "#8b5cf6",
+    "subcategories": [
+      { "id": "sub-16", "name": "Productivity", "slug": "productivity" },
+      { "id": "sub-17", "name": "Communication", "slug": "communication" },
+      { "id": "sub-18", "name": "Leadership", "slug": "leadership" }
+    ]
+  },
+  {
+    "id": "cat-6",
+    "name": "Science",
+    "slug": "science",
+    "icon": "Atom",
+    "description": "Research, discoveries, and scientific discussions",
+    "eventCount": 67,
+    "color": "#06b6d4",
+    "subcategories": [
+      { "id": "sub-19", "name": "Physics", "slug": "physics" },
+      { "id": "sub-20", "name": "Biology", "slug": "biology" },
+      { "id": "sub-21", "name": "Research Methods", "slug": "research" }
+    ]
+  }
+]
