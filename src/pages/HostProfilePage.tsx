@@ -12,13 +12,16 @@ import {
   Users,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EventCard } from "@/components/EventCard";
 import { EventCardSkeletonGrid } from "@/components/Skeletons";
+import { Seo } from "@/components/Seo";
 import { getEventsByHost, getHost } from "@/lib/mockApi";
 import { formatNumber, getInitials } from "@/lib/utils";
+import { buildBreadcrumbSchema } from "@/lib/seo";
 import { toast } from "sonner";
 
 export default function HostProfilePage() {
@@ -57,6 +60,18 @@ export default function HostProfilePage() {
   if (!host) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Host not found"
+          description="This host profile is unavailable. Discover other expert hosts and live sessions on ScholarX."
+          noIndex
+          schema={[
+            buildBreadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Hosts", path: "/explore" },
+              { name: "Host not found", path: "/explore" },
+            ]),
+          ]}
+        />
         <div className="card-elevated p-10 text-center">
           <h1 className="text-2xl font-semibold mb-2">Host not found</h1>
           <p className="text-muted-foreground mb-6">
@@ -100,15 +115,39 @@ export default function HostProfilePage() {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title={`${host.name} | Host`}
+        description={`${host.name}, ${host.title} at ${host.company}. Explore upcoming events and workshops hosted on ScholarX.`}
+        schema={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Hosts", path: "/explore" },
+            { name: host.name, path: `/hosts/${host.username}` },
+          ]),
+        ]}
+      />
       <section className="relative overflow-hidden border-b bg-gradient-to-br from-primary/10 via-background to-accent/10">
         <div className="container py-12 md:py-16">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] items-center">
             <div className="flex items-start gap-6">
               <Avatar className="h-20 w-20 md:h-24 md:w-24">
-                <AvatarImage src={host.avatar} />
+                <AvatarImage
+                  src={host.avatar}
+                  alt={`${host.name} avatar`}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <AvatarFallback className="text-2xl">{getInitials(host.name)}</AvatarFallback>
               </Avatar>
               <div>
+                <Breadcrumbs
+                  items={[
+                    { label: "Home", href: "/" },
+                    { label: "Hosts", href: "/explore" },
+                    { label: host.name },
+                  ]}
+                  className="mb-3"
+                />
                 <div className="flex items-center gap-2 mb-1">
                   <h1 className="font-display text-2xl md:text-3xl font-bold">{host.name}</h1>
                   {host.verified && <BadgeCheck className="w-5 h-5 text-primary" />}

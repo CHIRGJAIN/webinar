@@ -95,7 +95,7 @@ export function Header() {
             </Link>
             
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
               <div
                 className="relative"
                 onMouseEnter={() => setCategoryMenuOpen(true)}
@@ -260,7 +260,7 @@ export function Header() {
                     </form>
                     
                     {/* Mobile Nav Links */}
-                    <nav className="flex flex-col gap-1">
+                    <nav className="flex flex-col gap-1" aria-label="Mobile">
                       <Link to="/explore">
                         <Button variant="ghost" className="w-full justify-start">
                           Explore Events

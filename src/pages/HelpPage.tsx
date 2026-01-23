@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Seo } from "@/components/Seo";
 import {
   Accordion,
   AccordionContent,
@@ -9,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { LifeBuoy, Mail, MessageCircle, Search } from "lucide-react";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo";
 
 const supportTopics = [
   {
@@ -55,6 +57,17 @@ const faqs = [
 export default function HelpPage() {
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Help Center and Support"
+        description="Find answers about events, tickets, and hosting. Get support from the ScholarX team serving San Francisco and global learners."
+        schema={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Help Center", path: "/help" },
+          ]),
+          buildFaqSchema(faqs),
+        ]}
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-12 md:py-16">
           <Badge variant="outline" className="mb-4">
@@ -106,8 +119,8 @@ export default function HelpPage() {
                 <h3 className="text-lg font-semibold">Contact support</h3>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Our team is available 24/7 for urgent issues and business hours for general
-                inquiries.
+                Our team supports organizers across San Francisco and remote offices, with 24/7
+                coverage for urgent issues and business hours for general inquiries.
               </p>
               <div className="flex flex-col gap-2 text-sm text-muted-foreground">
                 <span className="flex items-center gap-2">

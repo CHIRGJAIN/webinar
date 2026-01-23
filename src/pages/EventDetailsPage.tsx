@@ -17,6 +17,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Accordion,
@@ -29,6 +30,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { EventCard } from "@/components/EventCard";
 import { EventCardSkeletonGrid, TextSkeleton } from "@/components/Skeletons";
+import { OptimizedImage } from "@/components/OptimizedImage";
+import { Seo } from "@/components/Seo";
 import {
   addReview,
   getEventBySlug,
@@ -39,6 +42,7 @@ import {
   purchaseTicket,
   registerForEvent,
 } from "@/lib/mockApi";
+import { absoluteUrl, buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo";
 import {
   cn,
   downloadICS,
@@ -195,6 +199,91 @@ export default function EventDetailsPage() {
   const showJoinLink = event?.status === "live" && event.platform.link;
   const showRecording = event?.status === "ended" && event.recordingUrl;
   const allReviews = [...(reviews || []), ...localReviews];
+  const canonicalUrl = event ? absoluteUrl(`/events/${event.slug}`) : absoluteUrl("/explore");
+  const breadcrumbItems = event
+    ? [
+        { label: "Home", href: "/" },
+        { label: "Explore", href: "/explore" },
+        { label: event.title },
+      ]
+    : [
+        { label: "Home", href: "/" },
+        { label: "Explore", href: "/explore" },
+        { label: "Event" },
+      ];
+
+  const faqSchema =
+    event?.faqs?.length
+      ? buildFaqSchema(event.faqs.map((faq) => ({ question: faq.question, answer: faq.answer })))
+      : null;
+
+  const eventStatusMap: Record<string, string> = {
+    upcoming: "EventScheduled",
+    live: "EventScheduled",
+    ended: "EventCompleted",
+    cancelled: "EventCancelled",
+    draft: "EventScheduled",
+  };
+
+  const eventSchema = event
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: event.title,
+        description: event.description,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        eventStatus: `https://schema.org/${eventStatusMap[event.status] || "EventScheduled"}`,
+        eventAttendanceMode:
+          event.platform.type === "in-person"
+            ? "https://schema.org/OfflineEventAttendanceMode"
+            : "https://schema.org/OnlineEventAttendanceMode",
+        location:
+          event.platform.type === "in-person"
+            ? {
+                "@type": "Place",
+                name: event.platform.address || "In-person venue",
+                address: event.platform.address || "Location shared after registration",
+              }
+            : {
+                "@type": "VirtualLocation",
+                url: event.platform.link || canonicalUrl,
+              },
+        image: [event.thumbnail],
+        organizer: {
+          "@type": "Organization",
+          name: host?.name || "ScholarX",
+          url: host ? absoluteUrl(`/hosts/${host.username}`) : absoluteUrl("/"),
+        },
+        performer: event.speakers.map((speaker) => ({
+          "@type": "Person",
+          name: speaker.name,
+          jobTitle: speaker.title,
+        })),
+        offers: {
+          "@type": "Offer",
+          price: event.pricing.type === "free" ? "0" : `${event.pricing.tiers?.[0]?.price || 0}`,
+          priceCurrency: event.pricing.tiers?.[0]?.currency || "USD",
+          availability: "https://schema.org/InStock",
+          url: canonicalUrl,
+        },
+      }
+    : null;
+
+  const pageSchema = [
+    buildBreadcrumbSchema(
+      breadcrumbItems.map((item, index) => ({
+        name: item.label,
+        path:
+          item.href ||
+          (event && index === breadcrumbItems.length - 1
+            ? `/events/${event.slug}`
+            : "/explore"),
+      })),
+    ),
+    ...(faqSchema ? [faqSchema] : []),
+    ...(eventSchema ? [eventSchema] : []),
+  ];
 
   const handleShare = () => {
     if (!event) return;
@@ -282,6 +371,18 @@ export default function EventDetailsPage() {
   if (!event || !status) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Event not found"
+          description="The event you are looking for is unavailable. Explore upcoming webinars and workshops on ScholarX."
+          noIndex
+          schema={[
+            buildBreadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Explore", path: "/explore" },
+              { name: "Event not found", path: "/explore" },
+            ]),
+          ]}
+        />
         <div className="card-elevated p-12 text-center">
           <h1 className="text-2xl font-semibold mb-2">Event not found</h1>
           <p className="text-muted-foreground mb-6">
@@ -297,10 +398,19 @@ export default function EventDetailsPage() {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title={event.title}
+        description={`${event.subtitle} Join this ${formatLabels[event.format].toLowerCase()} on ${formatEventDate(event.startDate, false)}.`}
+        image={event.thumbnail}
+        type="article"
+        canonical={canonicalUrl}
+        schema={pageSchema}
+      />
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-10 md:py-14">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] items-center">
             <div>
+              <Breadcrumbs items={breadcrumbItems} className="mb-4" />
               <div className="flex flex-wrap gap-2 mb-4">
                 <Badge className={cn("text-xs", status.className)}>{status.label}</Badge>
                 <Badge variant="outline">{formatLabels[event.format]}</Badge>
@@ -346,7 +456,15 @@ export default function EventDetailsPage() {
             </div>
             <div className="relative">
               <div className="aspect-[16/10] rounded-2xl overflow-hidden border shadow-elevated">
-                <img src={event.thumbnail} alt={event.title} className="w-full h-full object-cover" />
+                <OptimizedImage
+                  src={event.thumbnail}
+                  alt={`${event.title} event cover`}
+                  className="w-full h-full object-cover"
+                  width={960}
+                  height={600}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  priority
+                />
               </div>
             </div>
           </div>
@@ -450,7 +568,12 @@ export default function EventDetailsPage() {
                 {event.speakers.map((speaker) => (
                   <div key={speaker.name} className="flex items-start gap-4">
                     <Avatar className="h-12 w-12">
-                      <AvatarImage src={speaker.avatar} />
+                      <AvatarImage
+                        src={speaker.avatar}
+                        alt={`${speaker.name} avatar`}
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <AvatarFallback>{getInitials(speaker.name)}</AvatarFallback>
                     </Avatar>
                     <div>
@@ -487,7 +610,12 @@ export default function EventDetailsPage() {
                     <div key={review.id} className="border-b pb-4 last:border-b-0">
                       <div className="flex items-center gap-3">
                         <Avatar className="h-8 w-8">
-                          <AvatarImage src={review.userAvatar} />
+                          <AvatarImage
+                            src={review.userAvatar}
+                            alt={`${review.userName} avatar`}
+                            loading="lazy"
+                            decoding="async"
+                          />
                           <AvatarFallback>{getInitials(review.userName)}</AvatarFallback>
                         </Avatar>
                         <div>
@@ -658,7 +786,12 @@ export default function EventDetailsPage() {
                 <CardContent className="space-y-4">
                   <Link to={`/hosts/${host.username}`} className="flex items-center gap-3">
                     <Avatar className="h-12 w-12">
-                      <AvatarImage src={host.avatar} />
+                      <AvatarImage
+                        src={host.avatar}
+                        alt={`${host.name} avatar`}
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <AvatarFallback>{getInitials(host.name)}</AvatarFallback>
                     </Avatar>
                     <div>

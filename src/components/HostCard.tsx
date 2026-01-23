@@ -24,7 +24,12 @@ export function HostCard({ host, variant = 'default', className }: HostCardProps
           whileHover={{ y: -2 }}
         >
           <Avatar className="h-10 w-10">
-            <AvatarImage src={host.avatar} />
+            <AvatarImage
+              src={host.avatar}
+              alt={`${host.name} avatar`}
+              loading="lazy"
+              decoding="async"
+            />
             <AvatarFallback>{getInitials(host.name)}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
@@ -51,7 +56,12 @@ export function HostCard({ host, variant = 'default', className }: HostCardProps
         whileHover={{ y: -4 }}
       >
         <Avatar className="h-20 w-20 mx-auto mb-4">
-          <AvatarImage src={host.avatar} />
+          <AvatarImage
+            src={host.avatar}
+            alt={`${host.name} avatar`}
+            loading="lazy"
+            decoding="async"
+          />
           <AvatarFallback className="text-xl">{getInitials(host.name)}</AvatarFallback>
         </Avatar>
         

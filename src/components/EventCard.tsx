@@ -13,6 +13,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { OptimizedImage } from '@/components/OptimizedImage';
 import { Event, Host } from '@/types';
 import { cn, formatEventDate, formatDuration, formatPrice, getInitials } from '@/lib/utils';
 import { useUserDataStore } from '@/store';
@@ -72,10 +73,13 @@ export function EventCard({ event, host, variant = 'default', className }: Event
           whileHover={{ y: -2 }}
         >
           <div className="relative w-24 h-16 rounded-lg overflow-hidden shrink-0">
-            <img 
-              src={event.thumbnail} 
-              alt={event.title}
+            <OptimizedImage
+              src={event.thumbnail}
+              alt={`${event.title} event cover`}
               className="w-full h-full object-cover"
+              width={320}
+              height={180}
+              sizes="96px"
             />
             {event.status === 'live' && (
               <div className="absolute top-1 left-1">
@@ -120,10 +124,13 @@ export function EventCard({ event, host, variant = 'default', className }: Event
         >
           {/* Image */}
           <div className="relative aspect-[16/9] overflow-hidden">
-            <img 
-              src={event.thumbnail} 
-              alt={event.title}
+            <OptimizedImage
+              src={event.thumbnail}
+              alt={`${event.title} event cover`}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              width={960}
+              height={540}
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             
@@ -172,7 +179,12 @@ export function EventCard({ event, host, variant = 'default', className }: Event
           <div className="p-4">
             <div className="flex items-center gap-2 mb-3">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={host?.avatar || event.speakers[0]?.avatar} />
+                <AvatarImage
+                  src={host?.avatar || event.speakers[0]?.avatar}
+                  alt={host?.name || event.speakers[0]?.name || 'Host avatar'}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <AvatarFallback>
                   {getInitials(host?.name || event.speakers[0]?.name || 'U')}
                 </AvatarFallback>
@@ -244,10 +256,13 @@ export function EventCard({ event, host, variant = 'default', className }: Event
       >
         {/* Image */}
         <div className="relative aspect-video overflow-hidden">
-          <img 
-            src={event.thumbnail} 
-            alt={event.title}
+          <OptimizedImage
+            src={event.thumbnail}
+            alt={`${event.title} event cover`}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            width={800}
+            height={450}
+            sizes="(max-width: 1024px) 100vw, 33vw"
           />
           
           {/* Status Badge */}
@@ -302,7 +317,12 @@ export function EventCard({ event, host, variant = 'default', className }: Event
           
           <div className="flex items-center gap-2 mt-2">
             <Avatar className="h-6 w-6">
-              <AvatarImage src={host?.avatar || event.speakers[0]?.avatar} />
+              <AvatarImage
+                src={host?.avatar || event.speakers[0]?.avatar}
+                alt={host?.name || event.speakers[0]?.name || 'Host avatar'}
+                loading="lazy"
+                decoding="async"
+              />
               <AvatarFallback className="text-[10px]">
                 {getInitials(host?.name || event.speakers[0]?.name || 'U')}
               </AvatarFallback>

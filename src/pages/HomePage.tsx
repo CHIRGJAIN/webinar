@@ -19,6 +19,8 @@ import { Badge } from '@/components/ui/badge';
 import { EventCard } from '@/components/EventCard';
 import { HostCard } from '@/components/HostCard';
 import { EventCardSkeleton, EventCardSkeletonGrid } from '@/components/Skeletons';
+import { OptimizedImage } from '@/components/OptimizedImage';
+import { Seo } from '@/components/Seo';
 import { 
   getUpcomingEvents, 
   getFeaturedEvents, 
@@ -26,6 +28,13 @@ import {
   getTrendingTags,
   getLiveEvents
 } from '@/lib/mockApi';
+import { 
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildLocalBusinessSchema,
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+} from '@/lib/seo';
 import type { Event } from '@/types';
 import { useEffect, useRef, useState } from 'react';
 
@@ -55,6 +64,82 @@ const experienceHighlights = [
   'Live chat and moderated Q&A for every session',
   'Session replays, slides, and curated takeaways',
   'Verified hosts and community-first guidelines',
+];
+
+const homeFaqs = [
+  {
+    question: 'How do I find webinars near me?',
+    answer:
+      'Browse upcoming sessions and filter by topic or time zone to find live events that fit your schedule.',
+    linkHref: '/explore',
+    linkLabel: 'Browse live events',
+  },
+  {
+    question: 'Do you offer training for San Francisco teams?',
+    answer:
+      'Yes. We support hybrid learning programs for teams across the San Francisco Bay Area and remote offices.',
+    linkHref: '/for-organizations',
+    linkLabel: 'Explore organization plans',
+  },
+  {
+    question: 'Can I host a workshop for my community?',
+    answer:
+      'Absolutely. Create a free or ticketed event in minutes with built-in reminders and recording delivery.',
+    linkHref: '/host/events/new',
+    linkLabel: 'Host a workshop',
+  },
+  {
+    question: 'How do I get help with setup?',
+    answer:
+      'Our help center includes guides for hosts, attendees, and organizers along with live support.',
+    linkHref: '/help',
+    linkLabel: 'Visit the help center',
+  },
+];
+
+const localHighlights = [
+  'Pacific Time scheduling optimized for San Francisco, Oakland, and San Jose teams',
+  'Hybrid-ready formats with local meetups plus global streaming',
+  'Trusted by Bay Area startups and distributed teams across the US',
+];
+
+const localTestimonials = [
+  {
+    quote:
+      'ScholarX streamlined our quarterly training for teams in San Francisco and Austin.',
+    name: 'Operations Lead',
+    company: 'Bay Area SaaS Team',
+  },
+  {
+    quote:
+      'Our product workshops now reach customers near us and across the country.',
+    name: 'Community Manager',
+    company: 'Fintech Startup',
+  },
+];
+
+const useCases = [
+  {
+    title: 'Onboarding and enablement',
+    description:
+      'Run structured onboarding cohorts, certification sessions, and internal trainings.',
+    href: '/for-organizations',
+    cta: 'Support team training',
+  },
+  {
+    title: 'Community meetups and AMAs',
+    description:
+      'Host recurring events for local communities and remote members with easy replays.',
+    href: '/explore?format=meeting',
+    cta: 'Discover meetups',
+  },
+  {
+    title: 'Product launches and demos',
+    description:
+      'Showcase new releases with live demos, moderated Q&A, and on-demand recordings.',
+    href: '/explore?format=webinar',
+    cta: 'See live demos',
+  },
 ];
 
 const heroSlides = [
@@ -372,9 +457,27 @@ export default function HomePage() {
       events: rotateEvents(upcomingEventLineup, 5),
     },
   ];
+
+  const homeSchema = [
+    buildOrganizationSchema(),
+    buildLocalBusinessSchema(),
+    buildWebsiteSchema(),
+    buildBreadcrumbSchema([{ name: 'Home', path: '/' }]),
+    buildFaqSchema(
+      homeFaqs.map((faq) => ({
+        question: faq.question,
+        answer: faq.answer,
+      })),
+    ),
+  ];
   
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Live Webinars, Workshops, and Conferences"
+        description="Discover expert-led webinars, workshops, and community events. Learn live, join replays, and connect with teams near you on ScholarX."
+        schema={homeSchema}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="absolute inset-0 bg-hero-pattern opacity-50" />
@@ -480,10 +583,14 @@ export default function HomePage() {
                     transition={{ duration: 0.5, ease: 'easeOut' }}
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
-                      <img
+                      <OptimizedImage
                         src={heroSlides[activeSlide].image}
-                        alt={heroSlides[activeSlide].title}
+                        alt={`${heroSlides[activeSlide].title} hero`}
                         className="w-full h-full object-cover"
+                        width={960}
+                        height={600}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        priority={activeSlide === 0}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                       <div className="absolute bottom-4 left-4 right-4">
@@ -637,6 +744,115 @@ export default function HomePage() {
           isLoading={loadingUpcoming}
         />
       ))}
+
+      {/* Local SEO highlight */}
+      <section className="py-16 md:py-20 bg-muted/20">
+        <div className="container">
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-start">
+            <div>
+              <Badge variant="outline" className="mb-4">
+                Serving the San Francisco Bay Area
+              </Badge>
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">
+                Why teams in San Francisco choose ScholarX
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                From San Francisco to Oakland and San Jose, ScholarX powers webinars,
+                workshops, and community events near you with hybrid-ready delivery.
+              </p>
+              <ul className="space-y-3 text-sm text-muted-foreground">
+                {localHighlights.map((highlight) => (
+                  <li key={highlight} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-success" />
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-3 mt-6">
+                <Link to="/for-organizations">
+                  <Button className="bg-gradient-primary">For Bay Area teams</Button>
+                </Link>
+                <Link to="/explore">
+                  <Button variant="outline">Explore live events</Button>
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Trusted by local teams</h3>
+              <div className="space-y-4">
+                {localTestimonials.map((testimonial) => (
+                  <article key={testimonial.quote} className="card-elevated p-5">
+                    <p className="text-sm text-muted-foreground mb-4">
+                      "{testimonial.quote}"
+                    </p>
+                    <p className="text-sm font-semibold">{testimonial.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {testimonial.company}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Use cases */}
+      <section className="py-16 md:py-20">
+        <div className="container">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+            <div>
+              <h2 className="font-display text-2xl md:text-3xl font-bold">
+                Built for every learning program
+              </h2>
+              <p className="text-muted-foreground mt-1">
+                Use ScholarX for onboarding, community events, and product education.
+              </p>
+            </div>
+            <Link to="/pricing">
+              <Button variant="ghost" className="gap-2">
+                See pricing
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {useCases.map((useCase) => (
+              <article key={useCase.title} className="card-elevated p-6">
+                <h3 className="text-lg font-semibold mb-3">{useCase.title}</h3>
+                <p className="text-sm text-muted-foreground mb-4">{useCase.description}</p>
+                <Link to={useCase.href} className="text-sm font-medium text-primary hover:underline">
+                  {useCase.cta}
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 md:py-20 bg-muted/30">
+        <div className="container">
+          <div className="max-w-3xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
+              Frequently asked questions
+            </h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {homeFaqs.map((faq) => (
+                <article key={faq.question} className="card-elevated p-6">
+                  <h3 className="font-semibold mb-2">{faq.question}</h3>
+                  <p className="text-sm text-muted-foreground mb-3">{faq.answer}</p>
+                  <Link to={faq.linkHref} className="text-sm font-medium text-primary hover:underline">
+                    {faq.linkLabel}
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
       
       {/* Featured Conferences */}
       {featuredEvents && featuredEvents.length > 0 && (

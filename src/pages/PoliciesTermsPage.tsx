@@ -1,4 +1,6 @@
 import { Badge } from "@/components/ui/badge";
+import { Seo } from "@/components/Seo";
+import { buildBreadcrumbSchema } from "@/lib/seo";
 
 const sections = [
   {
@@ -41,6 +43,16 @@ const sections = [
 export default function PoliciesTermsPage() {
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Terms of Service"
+        description="Review ScholarX terms of service for hosting and attending live events."
+        schema={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Terms of Service", path: "/policies/terms" },
+          ]),
+        ]}
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-12">
           <Badge variant="outline" className="mb-4">

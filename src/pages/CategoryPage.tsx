@@ -3,9 +3,12 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Atom, Briefcase, Cpu, Heart, Palette, Target } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EventCard } from "@/components/EventCard";
 import { EventCardSkeletonGrid } from "@/components/Skeletons";
+import { Seo } from "@/components/Seo";
 import { getCategoryBySlug, getEventsByCategory, listCategories } from "@/lib/mockApi";
+import { buildBreadcrumbSchema } from "@/lib/seo";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Cpu,
@@ -47,6 +50,18 @@ export default function CategoryPage() {
   if (!category) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Category not found"
+          description="This category is unavailable. Explore live webinars and workshops on ScholarX."
+          noIndex
+          schema={[
+            buildBreadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Explore", path: "/explore" },
+              { name: "Category not found", path: "/explore" },
+            ]),
+          ]}
+        />
         <div className="card-elevated p-10 text-center">
           <h1 className="text-2xl font-semibold mb-2">Category not found</h1>
           <p className="text-muted-foreground mb-6">
@@ -64,6 +79,17 @@ export default function CategoryPage() {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title={`${category.name} Events and Workshops`}
+        description={`Explore ${category.name.toLowerCase()} webinars and workshops for teams in San Francisco and remote locations. Find live sessions curated for this topic.`}
+        schema={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Explore", path: "/explore" },
+            { name: category.name, path: `/categories/${category.slug}` },
+          ]),
+        ]}
+      />
       <section className="relative overflow-hidden border-b">
         <div
           className="absolute inset-0 opacity-10"
@@ -76,6 +102,14 @@ export default function CategoryPage() {
             <Badge variant="outline" className="mb-4">
               Category
             </Badge>
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Explore", href: "/explore" },
+                { label: category.name },
+              ]}
+              className="mb-4"
+            />
             <div className="flex items-center gap-3 mb-4">
               <div
                 className="p-3 rounded-xl"
@@ -89,6 +123,9 @@ export default function CategoryPage() {
             </div>
             <p className="text-lg text-muted-foreground mb-6">
               {category.description}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Popular with teams in the San Francisco Bay Area, New York, and remote offices.
             </p>
             <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
               <span>{category.eventCount} events</span>

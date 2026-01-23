@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EventCard } from "@/components/EventCard";
 import { EventCardSkeletonGrid } from "@/components/Skeletons";
+import { Seo } from "@/components/Seo";
 import { listEvents } from "@/lib/mockApi";
 import { formatEventDate, formatPrice } from "@/lib/utils";
 import { useAuthStore, useUiStore, useUserDataStore } from "@/store";
@@ -52,6 +53,11 @@ export default function DashboardPage() {
   if (!isAuthenticated || !user) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Dashboard"
+          description="Manage your registrations, saved events, and purchases on ScholarX."
+          noIndex
+        />
         <div className="card-elevated p-12 text-center">
           <h1 className="text-2xl font-semibold mb-2">Log in to view your dashboard</h1>
           <p className="text-muted-foreground mb-6">
@@ -67,6 +73,11 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Dashboard"
+        description="Manage your learning schedule, saved events, and purchases on ScholarX."
+        noIndex
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-10 md:py-14">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">

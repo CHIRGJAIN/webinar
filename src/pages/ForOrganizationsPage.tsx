@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, ChartLine, Globe, ShieldCheck, Users } from "lucide-react";
+import { Seo } from "@/components/Seo";
+import { buildBreadcrumbSchema } from "@/lib/seo";
 
 const features = [
   {
@@ -43,6 +45,16 @@ const securityPoints = [
 export default function ForOrganizationsPage() {
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Enterprise Training Platform for Teams"
+        description="Launch company-wide training, partner enablement, and community events. Trusted by teams in San Francisco and across the US."
+        schema={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "For Organizations", path: "/for-organizations" },
+          ]),
+        ]}
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-12 md:py-16">
           <Badge variant="outline" className="mb-4">
@@ -77,6 +89,32 @@ export default function ForOrganizationsPage() {
               <p className="text-sm text-muted-foreground">{feature.description}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="container pb-12">
+        <div className="card-elevated p-8 md:p-10">
+          <h2 className="text-2xl font-semibold mb-3">
+            Why organizations in San Francisco choose ScholarX
+          </h2>
+          <p className="text-sm text-muted-foreground mb-6">
+            We help Bay Area teams run onboarding, enablement, and customer education with
+            hybrid-ready delivery and dedicated support.
+          </p>
+          <div className="grid gap-4 md:grid-cols-3 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-success" />
+              Hybrid events for SF, Oakland, and San Jose offices
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-success" />
+              Regional time-zone scheduling with global reach
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-success" />
+              Concierge onboarding for enterprise teams
+            </div>
+          </div>
         </div>
       </section>
 

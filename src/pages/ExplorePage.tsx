@@ -23,9 +23,11 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { EventCard } from "@/components/EventCard";
 import { EventCardSkeletonGrid } from "@/components/Skeletons";
+import { Seo } from "@/components/Seo";
 import { listCategories, listEvents, listTags } from "@/lib/mockApi";
 import { EventFilters, EventFormat, EventLevel, SortOption } from "@/types";
 import { cn } from "@/lib/utils";
+import { buildBreadcrumbSchema } from "@/lib/seo";
 
 const formatOptions: { value: EventFormat; label: string }[] = [
   { value: "webinar", label: "Webinar" },
@@ -388,6 +390,16 @@ export default function ExplorePage() {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Explore Live Events and Workshops"
+        description="Browse webinars, workshops, and conferences. Filter by topic, price, and date to find live sessions near you or online."
+        schema={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Explore", path: "/explore" },
+          ]),
+        ]}
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-12 md:py-16">
           <div className="max-w-2xl">
@@ -491,6 +503,24 @@ export default function ExplorePage() {
                 <Button onClick={handleClearFilters}>Reset filters</Button>
               </div>
             )}
+
+            <div className="mt-10 card-elevated p-6">
+              <h3 className="text-lg font-semibold mb-2">
+                Looking for events near San Francisco?
+              </h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                We support hybrid sessions for teams in the San Francisco Bay Area, New York,
+                and remote locations across the US. Use filters to find the right time zone.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="outline" onClick={() => setSelectedDateRange("this-week")}>
+                  View this week
+                </Button>
+                <Button variant="ghost" onClick={handleClearFilters}>
+                  Clear filters
+                </Button>
+              </div>
+            </div>
 
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-4 mt-10">

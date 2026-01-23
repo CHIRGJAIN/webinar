@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Calendar, Plus, Users, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Seo } from "@/components/Seo";
 import {
   Table,
   TableBody,
@@ -52,6 +53,11 @@ export default function HostDashboardPage() {
   if (!isAuthenticated || !user) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Host dashboard"
+          description="Manage hosted events, registrations, and revenue on ScholarX."
+          noIndex
+        />
         <div className="card-elevated p-12 text-center">
           <h1 className="text-2xl font-semibold mb-2">Log in to manage your events</h1>
           <p className="text-muted-foreground mb-6">
@@ -68,6 +74,11 @@ export default function HostDashboardPage() {
   if (!isHost) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Host dashboard"
+          description="Host dashboards are available for organizers on ScholarX."
+          noIndex
+        />
         <div className="card-elevated p-12 text-center">
           <h1 className="text-2xl font-semibold mb-2">Host access required</h1>
           <p className="text-muted-foreground mb-6">
@@ -83,6 +94,11 @@ export default function HostDashboardPage() {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Host dashboard"
+        description="Track hosted events, registrations, and revenue on ScholarX."
+        noIndex
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-10 md:py-14">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">

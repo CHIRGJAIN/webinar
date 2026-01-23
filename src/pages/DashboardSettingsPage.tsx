@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Seo } from "@/components/Seo";
 import { useAppStore, useAuthStore, useUiStore } from "@/store";
 
 export default function DashboardSettingsPage() {
@@ -23,6 +24,11 @@ export default function DashboardSettingsPage() {
   if (!isAuthenticated || !user) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Account settings"
+          description="Update your profile, preferences, and notifications on ScholarX."
+          noIndex
+        />
         <div className="card-elevated p-12 text-center">
           <h1 className="text-2xl font-semibold mb-2">Log in to update settings</h1>
           <p className="text-muted-foreground mb-6">
@@ -43,6 +49,11 @@ export default function DashboardSettingsPage() {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Account settings"
+        description="Update your profile, preferences, and notifications on ScholarX."
+        noIndex
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-10">
           <h1 className="font-display text-3xl font-bold mb-2">Account settings</h1>

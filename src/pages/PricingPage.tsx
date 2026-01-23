@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Seo } from "@/components/Seo";
 import {
   Accordion,
   AccordionContent,
@@ -8,6 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2 } from "lucide-react";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo";
 
 const pricingTiers = [
   {
@@ -79,6 +81,17 @@ const commonFeatures = [
 export default function PricingPage() {
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Pricing for Webinars and Virtual Events"
+        description="Compare plans for hosting webinars, workshops, and conferences. Find the right pricing for teams in San Francisco and beyond."
+        schema={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Pricing", path: "/pricing" },
+          ]),
+          buildFaqSchema(faqs),
+        ]}
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-12 md:py-16 text-center">
           <Badge variant="outline" className="mb-4">
@@ -142,6 +155,16 @@ export default function PricingPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="container pb-10">
+        <div className="card-elevated p-8 md:p-10">
+          <h2 className="text-2xl font-semibold mb-3">Local pricing support</h2>
+          <p className="text-sm text-muted-foreground">
+            We help teams across the San Francisco Bay Area and remote regions choose the right
+            plan for live training and community programming.
+          </p>
         </div>
       </section>
 

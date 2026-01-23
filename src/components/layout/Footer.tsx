@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { seoDefaults } from '@/lib/seo';
 
 const footerLinks = {
   product: [
@@ -64,6 +65,31 @@ export function Footer() {
             <p className="text-sm text-muted-foreground mb-6">
               Learn live. Share knowledge. Build community. The platform for webinars, workshops, and conferences.
             </p>
+            <address className="not-italic text-sm text-muted-foreground mb-6">
+              <p>{seoDefaults.business.legalName}</p>
+              <p>
+                {seoDefaults.business.address.streetAddress},{" "}
+                {seoDefaults.business.address.addressLocality},{" "}
+                {seoDefaults.business.address.addressRegion}{" "}
+                {seoDefaults.business.address.postalCode}
+              </p>
+              <p>{seoDefaults.business.address.addressCountry}</p>
+              <p>
+                <a
+                  href={`tel:${seoDefaults.business.phone}`}
+                  className="hover:text-foreground transition-colors"
+                >
+                  {seoDefaults.business.phone}
+                </a>
+                {" · "}
+                <a
+                  href={`mailto:${seoDefaults.business.email}`}
+                  className="hover:text-foreground transition-colors"
+                >
+                  {seoDefaults.business.email}
+                </a>
+              </p>
+            </address>
             
             {/* Social Links */}
             <div className="flex items-center gap-2">
@@ -155,7 +181,7 @@ export function Footer() {
         <div className="border-t mt-12 pt-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} ScholarX. All rights reserved.
+              (c) {new Date().getFullYear()} ScholarX. All rights reserved.
             </p>
             
             {/* Language Selector */}
@@ -167,8 +193,8 @@ export function Footer() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="en">English</SelectItem>
-                  <SelectItem value="es">Español</SelectItem>
-                  <SelectItem value="fr">Français</SelectItem>
+                  <SelectItem value="es">Espanol</SelectItem>
+                  <SelectItem value="fr">Francais</SelectItem>
                   <SelectItem value="de">Deutsch</SelectItem>
                 </SelectContent>
               </Select>
@@ -179,3 +205,4 @@ export function Footer() {
     </footer>
   );
 }
+

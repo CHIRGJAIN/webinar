@@ -1,4 +1,6 @@
 import { Badge } from "@/components/ui/badge";
+import { Seo } from "@/components/Seo";
+import { buildBreadcrumbSchema } from "@/lib/seo";
 
 const sections = [
   {
@@ -44,6 +46,16 @@ const sections = [
 export default function PoliciesPrivacyPage() {
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Privacy Policy"
+        description="Understand how ScholarX collects, uses, and protects your data."
+        schema={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Privacy Policy", path: "/policies/privacy" },
+          ]),
+        ]}
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-12">
           <Badge variant="outline" className="mb-4">

@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Seo } from "@/components/Seo";
 import { listCategories } from "@/lib/mockApi";
 import { useAuthStore, useUiStore } from "@/store";
 import { EventFormat, PlatformType } from "@/types";
@@ -54,6 +55,11 @@ export default function HostEventCreatePage() {
   if (!isAuthenticated || !user) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Create an event"
+          description="Create a new webinar, workshop, or conference on ScholarX."
+          noIndex
+        />
         <div className="card-elevated p-12 text-center">
           <h1 className="text-2xl font-semibold mb-2">Log in to host events</h1>
           <p className="text-muted-foreground mb-6">
@@ -70,6 +76,11 @@ export default function HostEventCreatePage() {
   if (!isHost) {
     return (
       <div className="container py-16">
+        <Seo
+          title="Create an event"
+          description="Host access is required to publish events on ScholarX."
+          noIndex
+        />
         <div className="card-elevated p-12 text-center">
           <h1 className="text-2xl font-semibold mb-2">Host access required</h1>
           <p className="text-muted-foreground mb-6">
@@ -90,6 +101,11 @@ export default function HostEventCreatePage() {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Create an event"
+        description="Build a new webinar, workshop, or conference event on ScholarX."
+        noIndex
+      />
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b">
         <div className="container py-10">
           <h1 className="font-display text-3xl font-bold mb-2">Create a new event</h1>
