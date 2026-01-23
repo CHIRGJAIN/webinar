@@ -18,7 +18,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { EventCard } from '@/components/EventCard';
 import { HostCard } from '@/components/HostCard';
-import { EventCardSkeletonGrid } from '@/components/Skeletons';
+import { EventCardSkeleton, EventCardSkeletonGrid } from '@/components/Skeletons';
 import { 
   getUpcomingEvents, 
   getFeaturedEvents, 
@@ -26,7 +26,8 @@ import {
   getTrendingTags,
   getLiveEvents
 } from '@/lib/mockApi';
-import { useEffect, useState } from 'react';
+import type { Event } from '@/types';
+import { useEffect, useRef, useState } from 'react';
 
 const trustLogos = [
   'Google', 'Microsoft', 'Apple', 'Amazon', 'Meta', 'Netflix'
@@ -117,6 +118,158 @@ const slideVariants = {
   }),
 };
 
+const AUTO_SCROLL_INTERVAL = 30;
+const AUTO_SCROLL_STEP = 0.8;
+const MANUAL_SCROLL_STEP = 320;
+
+type AutoScrollEventSectionProps = {
+  title: string;
+  subtitle?: string;
+  viewAllHref?: string;
+  viewAllLabel?: string;
+  events: Event[];
+  isLoading?: boolean;
+  className?: string;
+};
+
+const rotateEvents = (events: Event[], offset: number) => {
+  if (events.length === 0) {
+    return [];
+  }
+
+  const safeOffset = offset % events.length;
+  return events.slice(safeOffset).concat(events.slice(0, safeOffset));
+};
+
+function AutoScrollEventSection({
+  title,
+  subtitle,
+  viewAllHref,
+  viewAllLabel = 'View all',
+  events,
+  isLoading,
+  className,
+}: AutoScrollEventSectionProps) {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isLoading || isPaused || events.length === 0) {
+      return;
+    }
+
+    const scroller = scrollRef.current;
+    if (!scroller) {
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
+      if (maxScrollLeft <= 0) {
+        return;
+      }
+
+      const nextScrollLeft = scroller.scrollLeft + AUTO_SCROLL_STEP;
+      scroller.scrollLeft = nextScrollLeft >= maxScrollLeft ? 0 : nextScrollLeft;
+    }, AUTO_SCROLL_INTERVAL);
+
+    return () => window.clearInterval(interval);
+  }, [events.length, isLoading, isPaused]);
+
+  const handleScroll = (direction: 'left' | 'right') => {
+    const scroller = scrollRef.current;
+    if (!scroller) {
+      return;
+    }
+
+    const delta = direction === 'right' ? MANUAL_SCROLL_STEP : -MANUAL_SCROLL_STEP;
+    scroller.scrollBy({ left: delta, behavior: 'smooth' });
+  };
+
+  const sectionClassName = className
+    ? `py-16 md:py-20 ${className}`
+    : 'py-16 md:py-20';
+
+  return (
+    <section className={sectionClassName}>
+      <div className="container">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h2 className="font-display text-2xl md:text-3xl font-bold">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-muted-foreground mt-1">
+                {subtitle}
+              </p>
+            )}
+          </div>
+          {viewAllHref && (
+            <Link to={viewAllHref}>
+              <Button variant="ghost" className="gap-2">
+                {viewAllLabel}
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          )}
+        </div>
+
+        {isLoading ? (
+          <div className="flex gap-6 overflow-hidden">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <EventCardSkeleton key={index} className="w-64 sm:w-72 shrink-0" />
+            ))}
+          </div>
+        ) : (
+          <div
+            className="relative"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+            onTouchCancel={() => setIsPaused(false)}
+          >
+            <div
+              ref={scrollRef}
+              className="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth px-4 sm:px-8 md:px-12"
+              aria-label={`${title} events`}
+            >
+              {events.map((event) => (
+                <EventCard key={event.id} event={event} className="w-64 sm:w-72 shrink-0" />
+              ))}
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label="Scroll left"
+              className="absolute left-2 md:left-0 top-1/2 -translate-y-1/2 md:-translate-x-1/2 h-10 w-10 rounded-full bg-background/90 shadow-lg backdrop-blur"
+              onClick={() => handleScroll('left')}
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label="Scroll right"
+              className="absolute right-2 md:right-0 top-1/2 -translate-y-1/2 md:translate-x-1/2 h-10 w-10 rounded-full bg-background/90 shadow-lg backdrop-blur"
+              onClick={() => handleScroll('right')}
+            >
+              <ChevronRight className="w-4 h-4" />
+            </Button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSlide, setActiveSlide] = useState(0);
@@ -173,6 +326,52 @@ export default function HomePage() {
     setSlideDirection(1);
     setActiveSlide((current) => (current + 1) % heroSlides.length);
   };
+
+  const upcomingEventLineup = upcomingEvents ?? [];
+  const scrollSections = [
+    {
+      id: 'happening',
+      title: 'Happening This Week',
+      subtitle: "Don't miss these upcoming events",
+      viewAllHref: '/explore?dateRange=this-week',
+      events: rotateEvents(upcomingEventLineup, 0),
+    },
+    {
+      id: 'workshops',
+      title: 'Hands-On Workshops',
+      subtitle: 'Build real skills with guided practice sessions',
+      viewAllHref: '/explore?format=workshop',
+      events: rotateEvents(upcomingEventLineup, 1),
+    },
+    {
+      id: 'ai-demos',
+      title: 'AI & ML Live Demos',
+      subtitle: 'See the latest models and tools in action',
+      viewAllHref: '/explore?tag=ai',
+      events: rotateEvents(upcomingEventLineup, 2),
+    },
+    {
+      id: 'leadership',
+      title: 'Leadership Roundtables',
+      subtitle: 'Strategy conversations with senior operators',
+      viewAllHref: '/explore?tag=leadership',
+      events: rotateEvents(upcomingEventLineup, 3),
+    },
+    {
+      id: 'productivity',
+      title: 'Productivity Sprints',
+      subtitle: 'Short sessions to sharpen your workflow',
+      viewAllHref: '/explore?tag=productivity',
+      events: rotateEvents(upcomingEventLineup, 4),
+    },
+    {
+      id: 'meetups',
+      title: 'Community Meetups',
+      subtitle: 'Meet peers, share playbooks, and network live',
+      viewAllHref: '/explore?format=meeting',
+      events: rotateEvents(upcomingEventLineup, 5),
+    },
+  ];
   
   return (
     <div className="min-h-screen">
@@ -427,37 +626,17 @@ export default function HomePage() {
         </div>
       </section>
       
-      {/* Happening This Week */}
-      <section className="py-16 md:py-20">
-        <div className="container">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold">
-                Happening This Week
-              </h2>
-              <p className="text-muted-foreground mt-1">
-                Don't miss these upcoming events
-              </p>
-            </div>
-            <Link to="/explore?dateRange=this-week">
-              <Button variant="ghost" className="gap-2">
-                View all
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-          </div>
-          
-          {loadingUpcoming ? (
-            <EventCardSkeletonGrid count={4} />
-          ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {upcomingEvents?.slice(0, 8).map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+      {/* Auto-scroll event sections */}
+      {scrollSections.map((section) => (
+        <AutoScrollEventSection
+          key={section.id}
+          title={section.title}
+          subtitle={section.subtitle}
+          viewAllHref={section.viewAllHref}
+          events={section.events}
+          isLoading={loadingUpcoming}
+        />
+      ))}
       
       {/* Featured Conferences */}
       {featuredEvents && featuredEvents.length > 0 && (
