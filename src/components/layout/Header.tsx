@@ -88,9 +88,7 @@ export function Header() {
           <div className="flex h-16 items-center justify-between gap-4">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 shrink-0">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-primary">
-                <Sparkles className="w-5 h-5 text-primary-foreground" />
-              </div>
+              <img src="/ScholarX_logo.png" alt="ScholarX Logo" className="w-8 h-8 object-contain rounded" />
               <span className="font-display text-xl font-bold">ScholarX</span>
             </Link>
             
@@ -150,19 +148,6 @@ export function Header() {
             
             {/* Right Side Actions */}
             <div className="flex items-center gap-2">
-              {/* Theme Toggle */}
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={toggleTheme}
-                className="hidden sm:flex"
-              >
-                {theme === 'light' ? (
-                  <Moon className="w-5 h-5" />
-                ) : (
-                  <Sun className="w-5 h-5" />
-                )}
-              </Button>
               
               {/* Host CTA */}
               <Link to="/host/events/new" className="hidden lg:block">
@@ -294,23 +279,6 @@ export function Header() {
                     </nav>
                     
                     <div className="border-t pt-4">
-                      <Button 
-                        variant="ghost" 
-                        className="w-full justify-start gap-2"
-                        onClick={toggleTheme}
-                      >
-                        {theme === 'light' ? (
-                          <>
-                            <Moon className="w-4 h-4" />
-                            Dark Mode
-                          </>
-                        ) : (
-                          <>
-                            <Sun className="w-4 h-4" />
-                            Light Mode
-                          </>
-                        )}
-                      </Button>
                     </div>
                     
                     {!isAuthenticated && (
